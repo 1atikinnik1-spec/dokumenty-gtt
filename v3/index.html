@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Конструкторы документов — ГАПОУ ГТТ</title>
+<style>
+body{margin:0;font-family:'PT Sans',Arial,sans-serif;background:#eef1f4}
+.shell-head{background:#22333b;color:#fff;padding:14px 24px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.shell-head h1{margin:0;font-size:20px}
+.shell-head p{margin:2px 0 0;font-size:13px;opacity:.75}
+.tabbar{display:flex;gap:8px;flex-wrap:wrap}
+.tab-btn{border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;border-radius:20px;padding:9px 18px;font:15px 'PT Sans',Arial,sans-serif;cursor:pointer;transition:.2s}
+.tab-btn:hover{background:rgba(255,255,255,.15)}
+.tab-btn.on{background:#fff;color:#22333b;border-color:#fff;font-weight:bold}
+.tab-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.app-host{min-height:60vh}
+.hidden-tab{display:none}
+@media print{.shell-head{display:none!important}}
+</style>
+<style>#chr-app{
+  --ink:#22333b; --deep:#0f4c5c; --teal:#2a9d8f; --paper:#f4f1ea;
+  --line:#d8d2c4; --accent:#e76f51; --soft:#fffdf8;
+}
+#chr-app,#chr-app *{box-sizing:border-box}
+#chr-app{margin:0;font-family:'PT Sans',Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.45}
+#chr-app header{background:var(--deep);color:#fff;padding:18px 24px}
+#chr-app header h1{margin:0 0 4px;font-size:24px}
+#chr-app header p{margin:0;font-size:15px;opacity:.85}
+#chr-app .wrap{display:grid;grid-template-columns:minmax(340px,520px) minmax(380px,1fr);gap:22px;max-width:1280px;margin:0 auto;padding:20px}
+@media(max-width:900px){#chr-app .wrap{grid-template-columns:1fr}}
+#chr-app .pane{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:18px}
+#chr-app .pane h2{margin:0 0 12px;font-size:18px;color:var(--deep)}
+#chr-app .form-pane{max-height:calc(100vh - 90px);overflow-y:auto;position:sticky;top:12px}
+@media(max-width:900px){#chr-app .form-pane{position:static;max-height:none}}
+#chr-app fieldset{border:1px solid var(--line);border-radius:6px;margin:0 0 14px;padding:10px 12px}
+#chr-app legend{font-weight:bold;color:var(--deep);font-size:15px;padding:0 6px}
+#chr-app .sub{font-weight:bold;font-size:14px;margin:10px 0 4px;color:#41525b}
+#chr-app label.fld{display:block;margin:7px 0;font-size:14px}
+#chr-app label.fld span{display:block;font-size:12.5px;color:#5b6b73;margin-bottom:2px}
+#chr-app input[type=text],#chr-app textarea{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:5px;font:inherit;font-size:14px;background:#fff}
+#chr-app textarea{min-height:64px;resize:vertical}
+#chr-app input[type=text]:focus,#chr-app textarea:focus{outline:2px solid var(--teal);outline-offset:1px}
+#chr-app .q{margin:10px 0;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#fff}
+#chr-app .q .qn{font-weight:bold;font-size:14px;color:var(--deep)}
+#chr-app .q .qn em{font-weight:normal;color:#6b7a82;font-style:normal;font-size:12.5px}
+#chr-app .q label.opt{display:flex;gap:7px;align-items:flex-start;margin:4px 0;font-size:13.5px;cursor:pointer}
+#chr-app .q label.opt:hover{background:#eef7f5}
+#chr-app .q input{margin-top:3px;flex:none}
+#chr-app .hint{font-size:12.5px;color:#6b7a82;margin:4px 0}
+#chr-app .btn{display:inline-block;border:none;border-radius:6px;padding:11px 18px;font:inherit;font-size:15px;cursor:pointer;background:var(--deep);color:#fff;margin:4px 6px 4px 0}
+#chr-app .btn:hover{filter:brightness(1.15)}
+#chr-app .btn.alt{background:var(--teal)}
+#chr-app .btn.ghost{background:#fff;color:var(--deep);border:1px solid var(--deep)}
+#chr-app .btn:focus{outline:2px solid var(--accent);outline-offset:2px}
+#chr-app .actions{position:sticky;bottom:0;background:var(--soft);padding:10px 0 4px;border-top:1px solid var(--line)}
+#chr-app .doc{background:#fff;max-width:760px;margin:0 auto;padding:34px 44px;box-shadow:0 1px 5px rgba(0,0,0,.12);font-family:'Times New Roman',serif}
+#chr-app .doc h1{font-size:14pt;text-align:center;margin:0 0 4pt;font-weight:bold}
+#chr-app .doc h1+p{text-align:center;margin:0 0 10pt}
+#chr-app .doc p{font-size:14pt;line-height:1.5;margin:0 0 8pt;text-indent:1.25cm;text-align:justify}
+#chr-app .doc p.nb{text-indent:0}
+#chr-app .doc .empty{color:#a33;font-style:italic}
+#chr-app .sig{margin-top:22pt;text-indent:0;font-size:14pt;line-height:1.9}
+@media print{#chr-app .pane{box-shadow:none}
+#chr-app .doc{box-shadow:none}}
+#chr-app .note{font-size:13px;color:#5b6b73;margin-top:10px}
+#chr-app .saved{color:var(--teal);font-size:12.5px}</style>
+<style>#ipr-app{--bg:#f2f5f7;--card:#fff;--ink:#22333b;--muted:#5d707a;--acc:#146a7b;--accsoft:#e3eef0;--line:#d7dee3;--warn:#b03a2e}
+#ipr-app,#ipr-app *{box-sizing:border-box}
+#ipr-app{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "PT Sans",Arial,sans-serif}
+#ipr-app .wrap{max-width:1280px;margin:0 auto;padding:20px 16px 60px}
+#ipr-app header h1{margin:6px 0 2px;font-size:26px;color:var(--acc)}
+#ipr-app header .sub{margin:0 0 18px;color:var(--muted)}
+#ipr-app .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+#ipr-app .hdr .grid{display:grid;grid-template-columns:2fr 1fr 1fr 2fr 2fr 1fr;gap:10px}
+@media(max-width:900px){#ipr-app .hdr .grid{grid-template-columns:1fr 1fr}}
+#ipr-app label.fl{display:block;font-size:13px;color:var(--muted)}
+#ipr-app input[type=text],#ipr-app textarea,#ipr-app select{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:6px;font:15px "PT Sans",Arial,sans-serif;color:var(--ink);background:#fff}
+#ipr-app textarea{resize:vertical;min-height:70px}
+#ipr-app input:focus,#ipr-app select:focus,#ipr-app textarea:focus,#ipr-app button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+#ipr-app .setrow{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:14px;align-items:center}
+#ipr-app .setrow .tgl{display:flex;gap:6px;align-items:center;color:var(--muted)}
+#ipr-app .steps{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+#ipr-app .steps button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 14px;font:15px "PT Sans",Arial,sans-serif;color:var(--ink);cursor:pointer;transition:.2s}
+#ipr-app .steps button .n{display:inline-block;min-width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;background:var(--accsoft);color:var(--acc);margin-right:7px;font-weight:bold}
+#ipr-app .steps button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+#ipr-app .steps button.on .n{background:rgba(255,255,255,.25);color:#fff}
+#ipr-app .steps button:not(.on):hover{border-color:var(--acc);color:var(--acc)}
+#ipr-app .step{display:none}
+#ipr-app .step.active{display:block;animation:ipr-app-fade .3s}
+@keyframes ipr-app-fade{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+#ipr-app .step h2{font-size:19px;margin:0 0 4px}
+#ipr-app .step .hint{color:var(--muted);font-size:14px;margin:0 0 14px}
+#ipr-app .layout{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:20px;align-items:start}
+@media(max-width:1080px){#ipr-app .layout{grid-template-columns:1fr}}
+#ipr-app .mk{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;transition:border-color .2s, background .2s}
+#ipr-app .mk.sel{border-color:var(--acc);background:var(--accsoft)}
+#ipr-app .mk-top{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+#ipr-app .mk-top input{margin-top:4px;width:18px;height:18px;accent-color:var(--acc)}
+#ipr-app .mk-top b{font-size:16px}
+#ipr-app .mk .sub{display:none;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+#ipr-app .mk.sel .sub{display:block}
+#ipr-app .signs summary{cursor:pointer;font-size:13px;color:var(--acc);user-select:none}
+#ipr-app .signs ul{margin:8px 0 0;padding-left:18px;font-size:14px;color:var(--muted)}
+#ipr-app .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+#ipr-app .chips label{border:1px solid var(--line);border-radius:14px;padding:3px 11px;font-size:13px;cursor:pointer;transition:.15s;user-select:none}
+#ipr-app .chips label:has(input:checked){background:var(--acc);color:#fff;border-color:var(--acc)}
+#ipr-app .chips input{position:absolute;opacity:0;pointer-events:none}
+#ipr-app .sev{display:flex;gap:14px;flex-wrap:wrap;margin-top:4px;font-size:14px}
+#ipr-app .sev label{display:flex;gap:5px;align-items:center;cursor:pointer}
+#ipr-app table.t{width:100%;border-collapse:collapse;margin:8px 0 4px;background:#fff}
+#ipr-app table.t th{background:#eef3f5;font-size:13px;padding:7px 6px;border:1px solid var(--line);text-align:left}
+#ipr-app table.t td{border:1px solid var(--line);padding:7px 6px;font-size:14px;vertical-align:top}
+#ipr-app table.t input,#ipr-app table.t select{font-size:14px;padding:5px 7px}
+#ipr-app .mk-acts h3{font-size:16px;margin:0 0 6px}
+#ipr-app .twrap{overflow-x:auto}
+#ipr-app .addbtn{margin-top:6px;border:1px dashed var(--acc);color:var(--acc);background:transparent;border-radius:8px;padding:6px 12px;cursor:pointer;font:14px "PT Sans",Arial,sans-serif}
+#ipr-app .addbtn:hover{background:var(--accsoft)}
+#ipr-app .goallist{margin:6px 0 12px}
+#ipr-app .goallist label{display:flex;gap:9px;align-items:flex-start;margin:8px 0;font-size:15px;cursor:pointer}
+#ipr-app .goallist .rec{display:inline-block;font-size:11px;background:var(--accsoft);color:var(--acc);border-radius:8px;padding:1px 7px;margin-left:6px;white-space:nowrap}
+#ipr-app .notice{border-radius:8px;padding:10px 14px;font-size:14px;margin:6px 0 12px;display:none}
+#ipr-app .notice.err{display:block;background:#fdeceb;color:var(--warn);border:1px solid #eab8b3}
+#ipr-app .notice.warn{display:block;background:#fdf6e3;color:#8a6d1a;border:1px solid #e7d9a5}
+#ipr-app .actions{display:flex;gap:10px;margin-top:14px}
+#ipr-app .actions button{border:none;border-radius:8px;padding:12px 22px;font:16px "PT Sans",Arial,sans-serif;cursor:pointer;transition:.2s}
+#ipr-app #dl{background:var(--acc);color:#fff}
+#ipr-app #dl:hover{background:#0f5663}
+#ipr-app #dl:disabled{background:#a9bfc4;cursor:not-allowed}
+#ipr-app #pr{background:#fff;border:1px solid var(--line);color:var(--ink)}
+#ipr-app #pr:hover{border-color:var(--acc);color:var(--acc)}
+#ipr-app .preview-col{position:sticky;top:12px}
+#ipr-app .pv-head{background:var(--acc);color:#fff;border-radius:10px 10px 0 0;padding:9px 14px;font-size:14px;display:flex;justify-content:space-between}
+#ipr-app #pv{background:#fff;border:1px solid var(--line);border-radius:0 0 10px 10px;padding:26px 30px;overflow:auto;max-height:calc(100vh - 90px)}
+#ipr-app .doc{font-family:"Times New Roman",serif;font-size:13.5px;line-height:1.45;color:#111}
+#ipr-app .doc h1{font-size:17px;text-align:center;margin:0 0 4px}
+#ipr-app .doc p{margin:8px 0}
+#ipr-app .doc .it{font-style:italic}
+#ipr-app .doc table{width:100%;border-collapse:collapse;margin:8px 0}
+#ipr-app .doc td,#ipr-app .doc th{border:1px solid #444;padding:4px 6px;font-size:11.5px;text-align:left;vertical-align:top}
+#ipr-app .doc th{background:#eee}
+#ipr-app .doc h2{font-size:15px;margin:16px 0 4px}
+#ipr-app .doc ol,#ipr-app .doc ul{margin:6px 0 6px 22px;padding:0}
+#ipr-app .doc .dsp{text-align:right;font-size:12px;border:1px solid #444;display:inline-block;padding:1px 8px;float:right}
+#ipr-app .doc .sig{width:100%;border-collapse:collapse;margin-top:20px}
+#ipr-app .doc .sig td{border:none;border-bottom:1px solid #444;padding:2px 4px 14px;font-size:12px}
+#ipr-app .doc .cap td{border:none;padding:0 4px;font-size:10px;text-align:center;color:#444}
+#ipr-app .doc small{font-size:11px;color:#444}
+#ipr-app .doc p.nb{text-indent:0}
+#ipr-app .res-rows{display:flex;flex-direction:column;gap:4px}
+#ipr-app .res-row{display:flex;gap:4px;align-items:center}
+#ipr-app .res-row input{flex:1}
+#ipr-app .res-del{border:none;background:transparent;color:var(--warn);cursor:pointer;font-size:14px;padding:0 4px}
+#ipr-app .add-res{margin-top:4px;border:1px dashed var(--acc);color:var(--acc);background:transparent;border-radius:6px;padding:2px 8px;cursor:pointer;font:12px "PT Sans",Arial,sans-serif}
+#ipr-app .dg-tool-custom{margin-top:4px}
+@media print{#ipr-app .hdr,#ipr-app .steps,#ipr-app .form-col,#ipr-app .pv-head{display:none!important}
+#ipr-app .preview-col{position:static}
+#ipr-app #pv{max-height:none;border:none;padding:0}}</style>
+</head>
+<body>
+<div class="shell-head">
+  <div>
+    <h1>Конструкторы документов техникума</h1>
+    <p>ГАПОУ «Гуманитарно-технический техникум» г. Оренбурга</p>
+  </div>
+  <nav class="tabbar">
+    <button type="button" class="tab-btn on" data-t="chr-app">Характеристика обучающегося</button>
+    <button type="button" class="tab-btn" data-t="ipr-app">План ИПР с обучающимся</button>
+  </nav>
+</div>
+<div id="chr-app" class="app-host">
+
+<header>
+  <h1>Карта-схема «Психологическая характеристика обучающегося»</h1>
+  <p>Отвечаете на пункты карты — получаете готовую связную характеристику для Word и печати</p>
+</header>
+<div class="wrap">
+  <div class="pane form-pane">
+    <h2>Заполнение карты</h2>
+    <form id="frm" onsubmit="return false">
+
+    <fieldset><legend>I. Общие сведения</legend>
+      <label class="fld"><span>Фамилия, имя (кто есть)</span><input type="text" id="f_fio" placeholder="Иванов Николай"></label>
+      <label class="fld"><span>То же в родительном падеже (для текста: «характеристика на Иванова Николая»)</span><input type="text" id="f_fio2" placeholder="Иванова Николая"></label>
+      <label class="fld"><span>Дата рождения</span><input type="text" id="f_dob" placeholder="12.05.2008"></label>
+      <label class="fld"><span>Учебное заведение</span><input type="text" id="f_ou" placeholder="ГБПОУ «Гуманитарно-технический техникум» г. Оренбурга"></label>
+      <label class="fld"><span>Курс</span><input type="text" id="f_kurs" placeholder="1"></label>
+      <label class="fld"><span>Группа</span><input type="text" id="f_group" placeholder="ОП-21"></label>
+      <label class="fld"><span>Специализация группы (уклон, ОВЗ, другое)</span><input type="text" id="f_spec" placeholder="специальность «Операционная деятельность в логистике»"></label>
+      <div class="sub">Сведения о состоянии здоровья</div>
+      <div class="q"><div class="qn">Часто ли болеет</div><div id="h_freq"></div></div>
+      <label class="fld"><span>Хронические заболевания (если есть)</span><input type="text" id="f_chron"></label>
+      <div class="q"><div class="qn">Утомляемость</div><div id="h_n1"></div></div>
+      <div class="q"><div class="qn">Смена настроений</div><div id="h_n2"></div></div>
+      <div class="q"><div class="qn">Возбуждение и торможение</div><div id="h_n3"></div></div>
+      <div class="sub">Успеваемость</div>
+      <div class="q" style="margin-top:2px"><div id="uspev"></div></div>
+      <div class="sub">Внешкольные занятия (систематические)</div>
+      <label class="fld"><span>Занятия общественно-полезным трудом</span><input type="text" id="f_z1"></label>
+      <label class="fld"><span>Занятия художественной самодеятельностью</span><input type="text" id="f_z2"></label>
+      <label class="fld"><span>Занятия в кружках, клубах, штабах, бригадах</span><input type="text" id="f_z3"></label>
+      <label class="fld"><span>Занятия спортом</span><input type="text" id="f_z4"></label>
+      <label class="fld"><span>Занятия организационной работой</span><input type="text" id="f_z5"></label>
+    </fieldset>
+
+    <fieldset><legend>II. Проявление личностных качеств</legend>
+      <div class="q"><div class="qn">Направленность интересов <em>(можно выбрать несколько)</em></div><div id="int"></div></div>
+      <div id="blocks"></div>
+    </fieldset>
+
+    <fieldset><legend>III. Психологические процессы и эмоции</legend>
+      <div id="procs"></div>
+    </fieldset>
+
+    <fieldset><legend>Выводы и подписи</legend>
+      <label class="fld"><span>Выводы и рекомендации (по желанию)</span><textarea id="f_zakl"></textarea></label>
+      <label class="fld"><span>Директор (Ф. И. О.)</span><input type="text" id="f_dir"></label>
+      <label class="fld"><span>Педагог-психолог (Ф. И. О.)</span><input type="text" id="f_psy"></label>
+      <label class="fld"><span>Куратор группы (Ф. И. О.)</span><input type="text" id="f_kur"></label>
+      <label class="fld"><span>Дата</span><input type="text" id="f_date" placeholder="«26» декабря 2026 г."></label>
+    </fieldset>
+
+    <div class="actions">
+      <button type="button" class="btn alt" onclick="downloadDoc()">Скачать документ для Word</button>
+      <button type="button" class="btn" onclick="printDoc()">Печать</button>
+      <button type="button" class="btn ghost" onclick="clearAll()">Сбросить</button>
+      <div class="saved" id="saveNote">Черновик сохраняется автоматически в этом браузере.</div>
+    </div>
+    </form>
+  </div>
+
+  <div class="pane">
+    <h2>Предпросмотр характеристики</h2>
+    <div class="doc" id="preview"></div>
+    <p class="note">Красным помечены пункты, которые пока не заполнены — в скачанный документ они не попадают.</p>
+  </div>
+</div>
+
+
+
+</div>
+<div id="ipr-app" class="app-host hidden-tab">
+
+<div class="wrap">
+<header><h1>План ИПР с обучающимся</h1>
+<p class="sub">Конструктор индивидуального плана профилактической работы: маркеры деструктивного поведения, результаты бесед и диагностики — пять шагов до готового документа.</p></header>
+
+<section class="card hdr">
+ <div class="grid">
+  <label class="fl">Шифр обучающегося<input id="fio" type="text" placeholder="ИИ-01"></label>
+  <label class="fl">Группа<input id="group" type="text" placeholder="21-П"></label>
+  <label class="fl">Курс<input id="kurs" type="text" placeholder="2"></label>
+  <label class="fl">Куратор<input id="kurator" type="text" placeholder="Фамилия И.О."></label>
+  <label class="fl">Педагог-психолог<input id="psih" type="text" placeholder="Фамилия И.О."></label>
+  <label class="fl">Дата составления<input id="ddate" type="text" placeholder="00.00.0000"></label>
+ </div>
+ <div class="setrow">
+  <span class="tgl"><input id="dsp" type="checkbox"> гриф «Для служебного пользования»</span>
+  <span class="tgl">Блок А: <select id="modeA"><option value="only">только выбранные маркеры, остальные — прочерк</option><option value="full">полный список, пустые строки</option></select></span>
+ </div>
+</section>
+
+<nav class="steps" id="nav">
+ <button data-s="1" class="on"><span class="n">1</span>Маркеры</button>
+ <button data-s="2"><span class="n">2</span>Диагностика</button>
+ <button data-s="3"><span class="n">3</span>Цель и задачи</button>
+ <button data-s="4"><span class="n">4</span>Мероприятия</button>
+ <button data-s="5"><span class="n">5</span>Мониторинг</button>
+</nav>
+
+<div class="layout">
+<div class="form-col">
+
+<section class="step active" data-step="1">
+ <div class="card"><h2>Экран 1. Первичная фиксация маркеров</h2>
+ <p class="hint">Отметьте актуальные маркеры. Раскройте «показать признаки», чтобы свериться со справочником. Для каждого выбранного маркера зафиксируйте признаки, источники и выраженность.</p>
+ <div id="mk"></div></div>
+</section>
+
+<section class="step" data-step="2">
+ <div class="card"><h2>Экран 2. Беседа и диагностика</h2>
+ <p class="hint">Инструментарий подставлен автоматически по каждому выбранному маркеру. Заполните дату, результат (можно несколько строк с баллами) и вывод об актуальности риска.</p>
+ <div class="twrap"><table class="t"><thead><tr><th style="width:24px">№</th><th style="width:20%">Маркер</th><th style="width:28%">Рекомендуемый инструментарий (авто)</th><th style="width:12%">Дата</th><th style="width:16%">Результат (уровень, баллы)</th><th>Вывод (актуальность риска)</th></tr></thead><tbody id="diag"></tbody></table></div>
+ <div id="diagEmpty" style="color:var(--muted);font-size:14px;margin-top:6px"></div>
+ </div>
+</section>
+
+<section class="step" data-step="3">
+ <div class="card"><h2>Экран 3. Цель и задачи</h2>
+ <p class="hint">Рекомендуемые цели подставлены по выбранным маркерам; их можно снять галочкой. Задачи — типовой набор, поле «иная» — свободный ввод.</p>
+ <b style="font-size:15px">Цели</b>
+ <div class="goallist" id="goallist"></div>
+ <label class="fl">Иная цель (свободный ввод)<input id="goalOther" type="text"></label>
+ <b style="font-size:15px;display:block;margin-top:8px">Задачи</b>
+ <div class="goallist" id="tasklist"></div>
+ <label class="fl">Иная задача (свободный ввод)<input id="taskOther" type="text"></label>
+ </div>
+</section>
+
+<section class="step" data-step="4">
+ <div class="card"><h2>Экран 4. Мероприятия</h2>
+ <p class="hint">Типовые мероприятия подтянуты по каждому выбранному маркеру: правьте формулировки, сроки и ответственных. Код направления: И — индивидуальная работа; П — работа с семьёй; В — взаимодействие с внешними службами; З — организация занятости; Г — работа с учебной группой.</p>
+ <div id="acts"></div>
+ </div>
+</section>
+
+<section class="step" data-step="5">
+ <div class="card"><h2>Экран 5. Мониторинг и завершение</h2>
+ <p class="hint">Блоки Д и Е заполнены значениями по умолчанию — скорректируйте при необходимости.</p>
+ <b style="font-size:15px">Блок Д. Мониторинг</b>
+ <textarea id="dText" rows="4"></textarea>
+ <label class="fl" style="margin-top:8px">Иные сроки<input id="dOther" type="text"></label>
+ <b style="font-size:15px;display:block;margin-top:16px">Блок Е. Критерии завершения</b>
+ <div class="goallist" id="ecrit"></div>
+ </div>
+</section>
+
+<div class="notice" id="notice"></div>
+<div class="actions">
+ <button id="dl">Скачать документ для Word</button>
+ <button id="pr">Печать</button>
+</div>
+</div>
+
+<aside class="preview-col">
+ <div class="pv-head"><span>Предпросмотр документа</span><span id="pvcount"></span></div>
+ <div id="pv"><div class="doc" id="doc"></div></div>
+</aside>
+</div>
+</div>
+
+</div>
+<script>
+(function(){
+'use strict';
+var btns = document.querySelectorAll('.tab-btn');
+function show(id){
+  document.querySelectorAll('.app-host').forEach(function(a){
+    a.classList.toggle('hidden-tab', a.id !== id);
+  });
+  btns.forEach(function(b){ b.classList.toggle('on', b.dataset.t === id); });
+}
+btns.forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.t); }); });
+})();
+</script>
+<script>(function(){
+var ROOT=document.getElementById('chr-app');
+
+'use strict';
+window.downloadDoc=downloadDoc;window.printDoc=printDoc;window.clearAll=clearAll;
+
+'use strict';
+var HTU = [];
+function h_freqData(){return ['часто','средне','редко'];}
+var QUAL = [
+ {b:'Отношение к делу', items:[
+  {n:'Общественная активность', o:['активно участвует во всех общественных делах, не считаясь с собственным временем','принимает активное участие в общественных делах, но старается не тратить на это своего собственного
